@@ -6,84 +6,91 @@
     <title>Zatikiak Masterra - DBH 1</title>
     <style>
         :root {
-            --primary-blue: #2980b9;
-            --secondary-blue: #3498db;
-            --success-green: #27ae60;
-            --error-red: #e74c3c;
-            --bg-color: #f4f7f6;
-            --text-color: #2c3e50;
+            --blue-light: #a9cce3;
+            --blue-medium: #3498db;
+            --blue-dark: #1b4f72;
+            --success: #2ecc71;
+            --error: #e74c3c;
+            --bg: #f4f7f6;
         }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            background-color: var(--bg);
+            color: #2c3e50;
             margin: 0;
             display: flex;
             flex-direction: column;
-            align-items: center;
             min-height: 100vh;
         }
 
-        .author-tag {
-            position: fixed;
-            top: 10px;
-            left: 10px;
-            font-size: 0.85rem;
+        header {
+            padding: 10px 20px;
             font-weight: bold;
             color: #7f8c8d;
-            z-index: 1000;
+            font-size: 0.9rem;
         }
 
-        /* Pantailak */
-        .screen {
-            display: none;
+        .container {
             width: 95%;
-            max-width: 1000px;
+            max-width: 1200px;
+            margin: 20px auto;
             background: white;
             padding: 30px;
             border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            margin: 40px auto;
-            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
 
+        .screen { display: none; }
         .active { display: block; }
 
-        /* Instrukzioak */
+        /* Sarrera */
+        #screen-intro { text-align: center; }
         .instructions {
-            background: #e1f5fe;
+            text-align: left;
+            background: #e8f6f3;
             padding: 20px;
             border-radius: 10px;
-            margin-bottom: 25px;
-            text-align: left;
-            line-height: 1.6;
+            margin: 20px 0;
         }
 
-        /* Layout */
+        .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 15px 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+            color: white;
+            margin: 10px;
+        }
+        .btn-l { background-color: var(--blue-light); color: #212f3c; }
+        .btn-m { background-color: var(--blue-medium); }
+        .btn-d { background-color: var(--blue-dark); }
+        .btn:hover { transform: scale(1.05); opacity: 0.9; }
+
+        /* Jokoaren Layout-a */
         .game-grid {
             display: grid;
-            grid-template-columns: 1fr 300px;
+            grid-template-columns: 1fr 350px;
             gap: 30px;
         }
 
-        /* Karta */
         .card-container {
             perspective: 1000px;
             height: 400px;
-            width: 100%;
+            position: relative;
         }
 
         .card {
-            position: relative;
             width: 100%;
             height: 100%;
-            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.6s;
             transform-style: preserve-3d;
             cursor: default;
         }
 
-        .card.is-flipped { transform: rotateY(180deg); }
+        .card.flipped { transform: rotateY(180deg); }
 
         .card-face {
             position: absolute;
@@ -94,279 +101,324 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            border: 2px solid #eee;
+            border-radius: 15px;
+            background: white;
             padding: 20px;
             box-sizing: border-box;
-            border-radius: 15px;
-            border: 2px solid #eee;
+            text-align: center;
+        }
+
+        .card-back { transform: rotateY(180deg); background-color: #fbfcfc; }
+
+        /* Test Aukerak */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .opt-btn {
+            padding: 15px;
             background: white;
-        }
-
-        .card-back { transform: rotateY(180deg); background: #fdfdfd; }
-
-        /* Botoiak */
-        button {
-            border: none;
-            border-radius: 8px;
-            padding: 12px 24px;
-            font-weight: bold;
+            border: 2px solid #ddd;
+            border-radius: 10px;
             cursor: pointer;
-            transition: 0.3s;
-            color: white;
+            font-weight: bold;
+            transition: 0.2s;
         }
 
-        .btn-blue { background-color: var(--primary-blue); }
-        .btn-green { background-color: var(--success-green); width: 100%; margin-bottom: 10px; }
-        .btn-red { background-color: var(--error-red); width: 100%; }
-        button:hover { opacity: 0.9; transform: translateY(-2px); }
+        /* Analitika zutabea */
+        .stats-sidebar {
+            background: #fdfefe;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+        }
+
+        .prog-item { margin-bottom: 20px; }
+        .prog-label { font-size: 0.8rem; font-weight: bold; display: block; margin-bottom: 5px; }
+        .prog-bar-bg { background: #eee; height: 12px; border-radius: 6px; overflow: hidden; }
+        .prog-bar-fill { height: 100%; background: var(--error); width: 0%; transition: width 0.5s ease; }
 
         /* Matematika Formatuak */
         .fraction {
             display: inline-flex;
             flex-direction: column;
             vertical-align: middle;
-            font-size: 2.2rem;
+            font-size: 1.8rem;
             font-weight: bold;
-            margin: 0 10px;
+            margin: 0 5px;
         }
-        .fraction span:first-child { border-bottom: 3px solid var(--text-color); padding: 0 5px; }
-
+        .fraction span:first-child { border-bottom: 3px solid #2c3e50; padding: 0 5px; }
         .visual-rect {
             display: flex;
-            border: 2px solid var(--text-color);
-            height: 60px;
-            width: 250px;
-            margin: 20px 0;
+            border: 2px solid #2c3e50;
+            height: 40px;
+            width: 200px;
+            margin: 15px 0;
         }
         .part { flex: 1; border-right: 1px solid #ccc; }
-        .part:last-child { border-right: none; }
-        .filled { background-color: var(--primary-blue); }
-
-        /* Progress Column */
-        .stats-column {
-            background: #fafafa;
-            padding: 20px;
-            border-radius: 12px;
-            border: 1px solid #eee;
-            text-align: left;
-        }
-
-        .prog-item { margin-bottom: 15px; }
-        .prog-label { font-size: 0.8rem; font-weight: bold; margin-bottom: 5px; display: block; }
-        .prog-bg { background: #eee; height: 10px; border-radius: 5px; overflow: hidden; }
-        .prog-fill { background: var(--error-red); height: 100%; width: 0%; transition: width 0.5s ease; }
-
-        #timer { font-size: 1.5rem; font-weight: bold; color: var(--error-red); margin-bottom: 10px; }
+        .filled { background-color: var(--blue-medium); }
+        #timer { font-size: 2rem; font-weight: bold; color: var(--error); text-align: center; margin-bottom: 10px; }
     </style>
 </head>
 <body>
 
-    <div class="author-tag">a.arriba@irakasleak.eus-ek eginda</div>
+    <header>a.arriba@irakasleak.eus-ek eginda</header>
 
-    <div id="screen-intro" class="screen active">
-        <h1 style="color: var(--primary-blue)">Zatikiak Masterra</h1>
-        <div class="instructions">
-            <strong>Nola jolastu:</strong>
-            <ul>
-                <li>Galdera bat agertuko zaizu (irudia, definizioa edo kalkulua).</li>
-                <li>Pentsatu erantzuna eta sakatu <b>urdina</b> kartari bira emateko.</li>
-                <li>Zure erantzuna zuzena bazen, sakatu <b>berdea</b>. Bestela, sakatu <b>gorria</b>.</li>
-                <li>Eskuineko zutabeak landu beharreko edukiak erakutsiko dizkizu.</li>
-            </ul>
+    <div class="container">
+        <div id="screen-intro" class="screen active">
+            <h1>Zatikiak Masterra</h1>
+            <div class="instructions">
+                <p><strong>Argibideak:</strong> Hautatu joko-modu bat. Galderak zatikien teoriari buruzkoak dira (definizioak, baliokidetasunak, hamartarrak...).</p>
+                <ul>
+                    <li><strong>Mugarik gabe / 4 min:</strong> Pentsatu erantzuna, eman bira kartari eta auto-ebaluatu zure burua.</li>
+                    <li><strong>9 min (Test):</strong> Hautatu 4 aukeren artean zuzena.</li>
+                </ul>
+            </div>
+            <button class="btn btn-l" onclick="startGame(1)">Denbora mugarik gabe</button>
+            <button class="btn btn-m" onclick="startGame(2)">Saio laburra (4 min)</button>
+            <button class="btn btn-d" onclick="startGame(3)">Test modua (9 min)</button>
         </div>
-        <div style="display: flex; gap: 20px; justify-content: center;">
-            <button class="btn-blue" onclick="startGame(false)">Mugarik gabe jokatu</button>
-            <button class="btn-blue" onclick="startGame(true)">Saio laburra (9 minutu)</button>
-        </div>
-    </div>
 
-    <div id="screen-game" class="screen">
-        <div id="timer"></div>
-        <div class="game-grid">
-            <div class="main-column">
-                <div style="margin-bottom: 20px; font-weight: bold;">
-                    Asmatuak: <span id="hits" style="color: var(--success-green)">0</span> | 
-                    Hutsak: <span id="misses" style="color: var(--error-red)">0</span>
-                </div>
-
-                <div class="card-container">
-                    <div class="card" id="card">
-                        <div class="card-face card-front">
-                            <div id="q-label" style="font-size: 0.9rem; color: #7f8c8d; margin-bottom: 10px; font-weight: bold; text-transform: uppercase;"></div>
-                            <div id="q-text" style="font-size: 1.4rem; margin-bottom: 20px;"></div>
-                            <div id="q-visual"></div>
-                            <button class="btn-blue" onclick="flipCard(true)" style="margin-top: 30px;">Erantzuna ikusi ↻</button>
-                        </div>
-                        <div class="card-face card-back">
-                            <div id="a-text" style="font-size: 1.6rem; color: var(--primary-blue); font-weight: bold;"></div>
-                            <div style="margin-top: 40px; width: 80%;">
-                                <button class="btn-green" onclick="handleResult(true)">Ezinhobeto egin dut</button>
-                                <button class="btn-red" onclick="handleResult(false)">Gehiago landu beharra</button>
+        <div id="screen-game" class="screen">
+            <div id="timer">00:00</div>
+            <div class="game-grid">
+                <div id="main-play-area">
+                    <div id="flip-ui" class="card-container">
+                        <div class="card" id="q-card">
+                            <div class="card-face card-front">
+                                <div id="q-content" style="font-size: 1.3rem;"></div>
+                                <button class="btn btn-m" onclick="flip(true)" style="margin-top: 30px;">Erantzuna ikusi ↻</button>
+                            </div>
+                            <div class="card-face card-back">
+                                <div id="a-content" style="font-size: 2rem; font-weight: bold; color: var(--blue-dark);"></div>
+                                <div style="margin-top: 40px;">
+                                    <button class="btn" style="background-color: var(--success);" onclick="processResult(true)">Ezinhobeto egin dut</button>
+                                    <button class="btn" style="background-color: var(--error);" onclick="processResult(false)">Gehiago landu beharra</button>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
 
-            <div class="stats-column">
-                <h3 style="margin-top: 0; font-size: 1rem; color: var(--primary-blue)">Indartu beharreko edukinak</h3>
-                <div id="progress-bars"></div>
+                    <div id="test-ui" style="display:none; text-align: center;">
+                        <div id="test-q-content" style="font-size: 1.5rem; min-height: 150px; display: flex; align-items: center; justify-content: center; flex-direction: column;"></div>
+                        <div id="test-options" class="options-grid"></div>
+                    </div>
+                </div>
+
+                <aside class="stats-sidebar">
+                    <h3 style="margin-top: 0;">Indartu beharreko edukinak</h3>
+                    <div id="analytics-container"></div>
+                </aside>
             </div>
         </div>
-    </div>
 
-    <div id="screen-results" class="screen">
-        <h2 style="color: var(--primary-blue)">Saioa amaitu da!</h2>
-        <div id="final-summary" style="font-size: 1.2rem; margin: 20px 0;"></div>
-        <div id="final-bars-container" class="stats-column" style="max-width: 500px; margin: 0 auto;"></div>
-        <button class="btn-blue" style="margin-top: 30px;" onclick="location.reload()">Berriro saiatu</button>
+        <div id="screen-results" class="screen" style="text-align: center;">
+            <h2>Emaitza Finala</h2>
+            <div id="final-stats-text" style="font-size: 1.3rem; margin-bottom: 20px;"></div>
+            <div id="final-analytics" class="stats-sidebar" style="max-width: 500px; margin: 0 auto;"></div>
+            <button class="btn btn-m" onclick="location.reload()" style="margin-top: 30px;">Hasierara bueltatu</button>
+        </div>
     </div>
 
 <script>
     const concepts = {
-        def: { name: "Definizioa / Irudikapena", fails: 0 },
-        comp: { name: "Osagaiak (Zenb/Izend)", fails: 0 },
-        dec: { name: "Zatikiak eta Hamartarrak", fails: 0 },
-        equiv: { name: "Zatiki Baliokideak", fails: 0 },
-        irred: { name: "Zatiki Laburtezina", fails: 0 },
-        check: { name: "Baliokidetasun frogak", fails: 0 },
-        calc: { name: "Osagai ezezaguna (X)", fails: 0 }
+        def: "Zatikiaren definizioa eta irudikapena",
+        comp: "Zatikiaren osagaiak (Zenb / Izend)",
+        dec: "Zatikiak eta hamartarrak",
+        equiv: "Zatiki baliokideak",
+        irred: "Zatiki laburtezina (laburtezina)",
+        check: "Baliokidetasun frogak",
+        calc: "Baliokide baten osagaia kalkulatzea (X)"
     };
 
-    let hits = 0;
-    let misses = 0;
-    let currentKey = "";
-    let timeMode = false;
-    let timerInterval = null;
+    let stats = {};
+    Object.keys(concepts).forEach(k => stats[k] = { hits: 0, fails: 0 });
 
-    function startGame(withTime) {
+    let currentMode = 1;
+    let timerInt = null;
+    let currentQ = null;
+    let totalFails = 0;
+    let isLocked = false;
+
+    function startGame(mode) {
+        currentMode = mode;
         document.getElementById('screen-intro').classList.remove('active');
         document.getElementById('screen-game').classList.add('active');
-        timeMode = withTime;
-        initBars('progress-bars');
         
-        if (withTime) {
-            let timeLeft = 9 * 60;
-            const timerEl = document.getElementById('timer');
-            timerInterval = setInterval(() => {
-                let m = Math.floor(timeLeft / 60);
-                let s = timeLeft % 60;
-                timerEl.innerText = `${m}:${s < 10 ? '0' : ''}${s}`;
-                if (timeLeft <= 0) {
-                    clearInterval(timerInterval);
-                    showResults();
-                }
-                timeLeft--;
-            }, 1000);
+        renderAnalytics('analytics-container');
+
+        if (mode === 3) {
+            document.getElementById('flip-ui').style.display = 'none';
+            document.getElementById('test-ui').style.display = 'block';
+            startTimer(9 * 60);
+        } else if (mode === 2) {
+            startTimer(4 * 60);
+        } else {
+            document.getElementById('timer').style.display = 'none';
         }
-        generateQuestion();
+        
+        nextQuestion();
     }
 
-    function initBars(containerId) {
-        const container = document.getElementById(containerId);
-        container.innerHTML = "";
-        for (let key in concepts) {
-            container.innerHTML += `
-                <div class="prog-item">
-                    <span class="prog-label">${concepts[key].name}</span>
-                    <div class="prog-bg"><div id="bar-${containerId}-${key}" class="prog-fill"></div></div>
-                </div>
-            `;
-        }
+    function startTimer(seconds) {
+        let t = seconds;
+        timerInt = setInterval(() => {
+            let m = Math.floor(t / 60);
+            let s = t % 60;
+            document.getElementById('timer').innerText = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            if (t <= 0) {
+                clearInterval(timerInt);
+                showResults();
+            }
+            t--;
+        }, 1000);
     }
 
-    function flipCard(isFlipped) {
-        document.getElementById('card').classList.toggle('is-flipped', isFlipped);
-    }
-
-    function generateQuestion() {
-        flipCard(false);
-        const qText = document.getElementById('q-text');
-        const qVisual = document.getElementById('q-visual');
-        const aText = document.getElementById('a-text');
-        const qLabel = document.getElementById('q-label');
-        qVisual.innerHTML = "";
-
+    function nextQuestion() {
+        isLocked = false;
+        flip(false);
         const keys = Object.keys(concepts);
-        currentKey = keys[Math.floor(Math.random() * keys.length)];
-        qLabel.innerText = concepts[currentKey].name;
+        const type = keys[Math.floor(Math.random() * keys.length)];
+        currentQ = generateData(type);
+        
+        if (currentMode === 3) {
+            document.getElementById('test-q-content').innerHTML = currentQ.q;
+            const optDiv = document.getElementById('test-options');
+            optDiv.innerHTML = "";
+            currentQ.opts.forEach(o => {
+                const b = document.createElement('button');
+                b.className = "opt-btn";
+                b.innerHTML = o;
+                b.onclick = () => checkTest(o, b);
+                optDiv.appendChild(b);
+            });
+        } else {
+            document.getElementById('q-content').innerHTML = currentQ.q;
+            document.getElementById('a-content').innerHTML = currentQ.a;
+        }
+    }
 
+    function generateData(type) {
         let n = Math.floor(Math.random() * 5) + 1;
         let d = Math.floor(Math.random() * 5) + 6;
+        let q = "", a = "", opts = [];
 
-        switch(currentKey) {
+        switch(type) {
             case 'def':
-                qText.innerText = "Zer zatiki adierazten du irudi honek?";
-                let rect = '<div class="visual-rect">';
-                for(let i=0; i<d; i++) rect += `<div class="part ${i < n ? 'filled' : ''}"></div>`;
-                qVisual.innerHTML = rect + '</div>';
-                aText.innerHTML = `<div class="fraction"><span>${n}</span><span>${d}</span></div>`;
+                q = `Zer zatiki adierazten du irudi honek? <div class="visual-rect">${Array(d).fill(0).map((_,i)=>`<div class="part ${i<n?'filled':''}"></div>`).join('')}</div>`;
+                a = `<div class="fraction"><span>${n}</span><span>${d}</span></div>`;
+                opts = [a, `<div class="fraction"><span>${d}</span><span>${n}</span></div>`, `<div class="fraction"><span>${n+1}</span><span>${d}</span></div>`, "1"];
                 break;
             case 'comp':
-                qText.innerHTML = `Zatiki honetan: <div class="fraction"><span>${n}</span><span>${d}</span></div>, nola deitzen diogu <b>azpiko</b> zenbakiriari?`;
-                aText.innerHTML = "Izendatzailea";
+                q = `Zatiki honetan <div class="fraction"><span>${n}</span><span>${d}</span></div> nola deitzen zaio <b>goiko</b> zenbakiari?`;
+                a = "Zenbakitzailea";
+                opts = ["Zenbakitzailea", "Izendatzailea", "Zatikia", "Mahaia"];
                 break;
             case 'dec':
-                let val = (n/d).toFixed(2);
-                qText.innerHTML = `Alderatu (> , < edo =): <br><div class="fraction"><span>${n}</span><span>${d}</span></div> eta <b>${val}</b>`;
-                let res = (n/d) > val ? ">" : ((n/d) < val ? "<" : "=");
-                aText.innerHTML = `Erantzuna: <b>${res}</b>`;
+                let dec = (n/d).toFixed(2);
+                q = `Zer balio hamartar dagokio <div class="fraction"><span>${n}</span><span>${d}</span></div> zatikiari? (Hurbildu)`;
+                a = dec;
+                opts = [dec, (n/d + 0.1).toFixed(2), (d/n).toFixed(2), "1,25"];
                 break;
             case 'equiv':
-                qText.innerHTML = `<div class="fraction"><span>${n}</span><span>${d}</span></div> zatikiaren baliokide bat lortu anplifikazioz:`;
-                aText.innerHTML = `<div class="fraction"><span>${n*2}</span><span>${d*2}</span></div> (adibidez)`;
+                q = `Hautatu <div class="fraction"><span>${n}</span><span>${d}</span></div>-ren baliokidea den zatikia:`;
+                a = `<div class="fraction"><span>${n*2}</span><span>${d*2}</span></div>`;
+                opts = [a, `<div class="fraction"><span>${n+1}</span><span>${d+1}</span></div>`, `<div class="fraction"><span>${n}</span><span>${d+2}</span></div>`, `<div class="fraction"><span>1</span><span>${d}</span></div>`];
                 break;
             case 'irred':
-                let m = 2;
-                qText.innerHTML = `Bihurtu zatiki hau <b>laburtezina</b>: <br><div class="fraction"><span>${n*m}</span><span>${d*m}</span></div>`;
-                aText.innerHTML = `<div class="fraction"><span>${n}</span><span>${d}</span></div>`;
+                q = `<div class="fraction"><span>${n*2}</span><span>${d*2}</span></div> zatikiaren zatiki laburtezina da:`;
+                a = `<div class="fraction"><span>${n}</span><span>${d}</span></div>`;
+                opts = [a, `<div class="fraction"><span>${n*2}</span><span>${d*2}</span></div>`, `<div class="fraction"><span>1</span><span>2</span></div>`, `<div class="fraction"><span>${n}</span><span>${d+1}</span></div>`];
                 break;
             case 'check':
-                let isEq = Math.random() > 0.5;
-                let n2 = isEq ? n * 2 : n * 2 + 1;
-                qText.innerHTML = `Baliokideak al dira? <br><div class="fraction"><span>${n}</span><span>${d}</span></div> eta <div class="fraction"><span>${n2}</span><span>${d*2}</span></div>`;
-                aText.innerHTML = isEq ? "BAI" : "EZ";
+                q = `Baliokideak al dira <div class="fraction"><span>1</span><span>2</span></div> eta <div class="fraction"><span>5</span><span>10</span></div>?`;
+                a = "Bai";
+                opts = ["Bai", "Ez", "Batzuetan", "Ez dakit"];
                 break;
             case 'calc':
-                let f = 3;
-                qText.innerHTML = `Aurkitu <b>X</b> baliokideak izateko: <br><div class="fraction"><span>${n}</span><span>${d}</span></div> = <div class="fraction"><span>X</span><span>${d*f}</span></div>`;
-                aText.innerHTML = `X = ${n*f}`;
+                q = `<div class="fraction"><span>${n}</span><span>${d}</span></div> = <div class="fraction"><span>X</span><span>${d*2}</span></div> bada, zenbat da X?`;
+                a = n*2;
+                opts = [n*2, n+2, d*2, n];
                 break;
         }
+        return { type, q, a, opts: opts.sort(() => Math.random() - 0.5) };
     }
 
-    function handleResult(isHit) {
-        if (isHit) {
-            hits++;
-            document.getElementById('hits').innerText = hits;
+    function flip(val) {
+        document.getElementById('q-card').classList.toggle('flipped', val);
+    }
+
+    function processResult(isHit) {
+        if (isHit) stats[currentQ.type].hits++;
+        else {
+            stats[currentQ.type].fails++;
+            totalFails++;
+        }
+        renderAnalytics('analytics-container');
+        nextQuestion();
+    }
+
+    function checkTest(val, btn) {
+        if (isLocked) return;
+        isLocked = true;
+        if (val == currentQ.a) {
+            btn.style.backgroundColor = "var(--success)";
+            btn.style.color = "white";
+            stats[currentQ.type].hits++;
+            setTimeout(nextQuestion, 600);
         } else {
-            misses++;
-            document.getElementById('misses').innerText = misses;
-            concepts[currentKey].fails++;
-            updateBars('progress-bars');
+            btn.style.backgroundColor = "var(--error)";
+            btn.style.color = "white";
+            stats[currentQ.type].fails++;
+            totalFails++;
+            // Marcar correcta
+            Array.from(document.querySelectorAll('.opt-btn')).forEach(b => {
+                if(b.innerHTML == currentQ.a) {
+                    b.style.backgroundColor = "var(--success)";
+                    b.style.color = "white";
+                }
+            });
+            setTimeout(nextQuestion, 1200);
         }
-        setTimeout(generateQuestion, 300);
+        renderAnalytics('analytics-container');
     }
 
-    function updateBars(containerId) {
-        if (misses === 0) return;
-        for (let key in concepts) {
-            const bar = document.getElementById(`bar-${containerId}-${key}`);
-            if (bar) {
-                const percentage = (concepts[key].fails / misses) * 100;
-                bar.style.width = percentage + "%";
-            }
-        }
+    function renderAnalytics(containerId) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = "";
+        Object.keys(concepts).forEach(key => {
+            const failPercent = totalFails === 0 ? 0 : (stats[key].fails / totalFails) * 100;
+            // Si baja del 15%, barra vacía (0%)
+            const displayPercent = failPercent < 15 ? 0 : failPercent;
+            
+            container.innerHTML += `
+                <div class="prog-item">
+                    <span class="prog-label">${concepts[key]}</span>
+                    <div class="prog-bar-bg">
+                        <div class="prog-bar-fill" style="width: ${displayPercent}%"></div>
+                    </div>
+                </div>
+            `;
+        });
     }
 
     function showResults() {
         document.getElementById('screen-game').classList.remove('active');
         document.getElementById('screen-results').classList.add('active');
-        document.getElementById('final-summary').innerHTML = `
-            <b>Emaitzak:</b> <span style="color:var(--success-green)">${hits} asmatu</span> eta 
-            <span style="color:var(--error-red)">${misses} huts egin</span>.
+        
+        let correctas = 0;
+        Object.values(stats).forEach(s => correctas += s.hits);
+        
+        document.getElementById('final-stats-text').innerHTML = `
+            <strong>Asmatuak:</strong> ${correctas} <br>
+            <strong>Hutsak:</strong> ${totalFails}
         `;
-        initBars('final-bars-container');
-        updateBars('final-bars-container');
+        renderAnalytics('final-analytics');
     }
 </script>
 </body>
